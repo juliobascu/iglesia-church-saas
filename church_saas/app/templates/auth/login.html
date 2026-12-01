@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>Iniciar sesión</h1>
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2 class="auth-title">Acceso a la iglesia</h2>
+    <p class="auth-subtitle">Ingresa el código de tu iglesia y tus credenciales.</p>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-group">
+        {{ form.church_code.label(class="form-label") }}
+        {{ form.church_code(class="form-input", required=true) }}
+        {% for error in form.church_code.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-input", required=true) }}
+        {% for error in form.email.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-input", required=true) }}
+        {% for error in form.password.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group-inline">
+        <label class="checkbox">
+          {{ form.remember() }}
+          <span>Recordarme</span>
+        </label>
+      </div>
+      <div class="form-actions">
+        {{ form.submit(class="btn btn-primary btn-full") }}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

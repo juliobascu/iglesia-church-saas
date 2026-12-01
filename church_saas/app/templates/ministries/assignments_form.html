@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Editar asignación' if assignment else 'Nueva asignación' }} - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>{{ 'Editar asignación' if assignment else 'Nueva asignación' }}</h1>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-grid">
+      <div class="form-group">
+        {{ form.member_id.label(class="form-label") }}
+        {{ form.member_id(class="form-input", required=true) }}
+        {% for error in form.member_id.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.ministry_id.label(class="form-label") }}
+        {{ form.ministry_id(class="form-input", required=true) }}
+        {% for error in form.ministry_id.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.role_in_ministry.label(class="form-label") }}
+        {{ form.role_in_ministry(class="form-input") }}
+        {% for error in form.role_in_ministry.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.start_date.label(class="form-label") }}
+        {{ form.start_date(class="form-input", type="date") }}
+        {% for error in form.start_date.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.end_date.label(class="form-label") }}
+        {{ form.end_date(class="form-input", type="date") }}
+        {% for error in form.end_date.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        <label class="checkbox">
+          {{ form.active() }}
+          <span>Activo</span>
+        </label>
+        {% for error in form.active.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="form-actions">
+      <a href="{{ url_for('ministries.list_assignments') }}" class="btn btn-secondary">Cancelar</a>
+      {{ form.submit(class="btn btn-primary") }}
+    </div>
+  </form>
+</div>
+{% endblock %}
+

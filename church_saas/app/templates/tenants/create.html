@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Nueva iglesia - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>Nueva iglesia (tenant)</h1>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <form method="post" novalidate>
+    {{ church_form.hidden_tag() }}
+    {{ admin_form.hidden_tag() }}
+
+    <h2 style="font-size: 1rem; margin-bottom: 0.75rem;">Datos de la iglesia</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        {{ church_form.name.label(class="form-label") }}
+        {{ church_form.name(class="form-input", required=true) }}
+        {% for error in church_form.name.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ church_form.code.label(class="form-label") }}
+        {{ church_form.code(class="form-input", required=true) }}
+        {% for error in church_form.code.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ church_form.timezone.label(class="form-label") }}
+        {{ church_form.timezone(class="form-input") }}
+        {% for error in church_form.timezone.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ church_form.primary_color.label(class="form-label") }}
+        {{ church_form.primary_color(class="form-input") }}
+        {% for error in church_form.primary_color.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <hr style="border-color:#1f2937; margin: 1rem 0;" />
+
+    <h2 style="font-size: 1rem; margin-bottom: 0.75rem;">Administrador de la iglesia</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        {{ admin_form.name.label(class="form-label") }}
+        {{ admin_form.name(class="form-input", required=true) }}
+        {% for error in admin_form.name.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ admin_form.email.label(class="form-label") }}
+        {{ admin_form.email(class="form-input", required=true) }}
+        {% for error in admin_form.email.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group form-group-full">
+        {{ admin_form.password.label(class="form-label") }}
+        {{ admin_form.password(class="form-input", required=true) }}
+        {% for error in admin_form.password.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a href="{{ url_for('tenants.list_tenants') }}" class="btn btn-secondary">Cancelar</a>
+      <button type="submit" class="btn btn-primary">Crear iglesia y admin</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+

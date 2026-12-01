@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Editar transacción' if transaction else 'Nueva transacción' }} - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>{{ 'Editar transacción' if transaction else 'Nueva transacción' }}</h1>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-grid">
+      <div class="form-group">
+        {{ form.type.label(class="form-label") }}
+        {{ form.type(class="form-input", required=true) }}
+        {% for error in form.type.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.member_id.label(class="form-label") }}
+        {{ form.member_id(class="form-input") }}
+        {% for error in form.member_id.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.date.label(class="form-label") }}
+        {{ form.date(class="form-input", type="date", required=true) }}
+        {% for error in form.date.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.amount.label(class="form-label") }}
+        {{ form.amount(class="form-input", step="0.01", required=true) }}
+        {% for error in form.amount.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.method.label(class="form-label") }}
+        {{ form.method(class="form-input", required=true) }}
+        {% for error in form.method.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.reference.label(class="form-label") }}
+        {{ form.reference(class="form-input") }}
+        {% for error in form.reference.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group form-group-full">
+        {{ form.note.label(class="form-label") }}
+        {{ form.note(class="form-input", rows="3") }}
+        {% for error in form.note.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="form-actions">
+      <a href="{{ url_for('finance.list_transactions') }}" class="btn btn-secondary">Cancelar</a>
+      {{ form.submit(class="btn btn-primary") }}
+    </div>
+  </form>
+</div>
+{% endblock %}
+

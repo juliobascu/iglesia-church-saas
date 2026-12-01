@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Finanzas - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>Diezmos y ofrendas</h1>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <a href="{{ url_for('finance.create_transaction') }}" class="btn btn-primary">Nueva transacción</a>
+  <a href="{{ url_for('finance.export_transactions') }}" class="btn btn-secondary">Exportar CSV</a>
+</div>
+
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Tipo</th>
+        <th>Miembro</th>
+        <th>Monto</th>
+        <th>Método</th>
+        <th>Referencia</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in transactions %}
+      <tr>
+        <td>{{ t.date.isoformat() }}</td>
+        <td>{{ t.type.value }}</td>
+        <td>
+          {% if t.member %}
+          {{ t.member.first_name }} {{ t.member.last_name }}
+          {% else %}
+          —
+          {% endif %}
+        </td>
+        <td>{{ '%.2f'|format(t.amount) }}</td>
+        <td>{{ t.method }}</td>
+        <td>{{ t.reference or '' }}</td>
+        <td class="table-actions">
+          <a href="{{ url_for('finance.edit_transaction', tx_id=t.id) }}" class="btn btn-sm">Editar</a>
+          <form
+            method="post"
+            action="{{ url_for('finance.delete_transaction', tx_id=t.id) }}"
+            onsubmit="return confirm('¿Eliminar esta transacción?');"
+          >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="7" class="text-muted">No hay transacciones registradas.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+

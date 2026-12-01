@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Configuración - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>Configuración de la iglesia</h1>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-grid">
+      <div class="form-group">
+        {{ form.name.label(class="form-label") }}
+        {{ form.name(class="form-input", required=true) }}
+        {% for error in form.name.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.code.label(class="form-label") }}
+        {{ form.code(class="form-input", required=true) }}
+        {% for error in form.code.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.timezone.label(class="form-label") }}
+        {{ form.timezone(class="form-input") }}
+        {% for error in form.timezone.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.primary_color.label(class="form-label") }}
+        {{ form.primary_color(class="form-input") }}
+        {% for error in form.primary_color.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group form-group-full">
+        <label class="form-label">Logo (PNG/JPG, máx 2MB)</label>
+        <input type="file" name="logo" class="form-input" accept=".png,.jpg,.jpeg,.gif" />
+      </div>
+    </div>
+    <div class="form-actions">
+      {{ form.submit(class="btn btn-primary") }}
+    </div>
+  </form>
+</div>
+{% endblock %}
+

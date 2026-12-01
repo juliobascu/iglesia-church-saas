@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Ministerios - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>Ministerios</h1>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <a href="{{ url_for('ministries.create_ministry') }}" class="btn btn-primary">Nuevo ministerio</a>
+  <a href="{{ url_for('ministries.list_assignments') }}" class="btn btn-secondary">Asignaciones</a>
+</div>
+
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in ministries %}
+      <tr>
+        <td>{{ m.name }}</td>
+        <td>{{ m.description or '' }}</td>
+        <td class="table-actions">
+          <a href="{{ url_for('ministries.edit_ministry', ministry_id=m.id) }}" class="btn btn-sm">Editar</a>
+          <form
+            method="post"
+            action="{{ url_for('ministries.delete_ministry', ministry_id=m.id) }}"
+            onsubmit="return confirm('¿Eliminar este ministerio?');"
+          >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="3" class="text-muted">No hay ministerios registrados.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+

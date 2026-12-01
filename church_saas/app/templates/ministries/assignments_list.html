@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Asignaciones - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>Asignaciones de ministerios</h1>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <a href="{{ url_for('ministries.create_assignment') }}" class="btn btn-primary">Nueva asignación</a>
+</div>
+
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Miembro</th>
+        <th>Ministerio</th>
+        <th>Rol</th>
+        <th>Inicio</th>
+        <th>Fin</th>
+        <th>Activo</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in assignments %}
+      <tr>
+        <td>{{ a.member.first_name }} {{ a.member.last_name }}</td>
+        <td>{{ a.ministry.name }}</td>
+        <td>{{ a.role_in_ministry or '' }}</td>
+        <td>{{ a.start_date or '' }}</td>
+        <td>{{ a.end_date or '' }}</td>
+        <td>{{ 'Sí' if a.active else 'No' }}</td>
+        <td class="table-actions">
+          <a href="{{ url_for('ministries.edit_assignment', assignment_id=a.id) }}" class="btn btn-sm">Editar</a>
+          <form
+            method="post"
+            action="{{ url_for('ministries.delete_assignment', assignment_id=a.id) }}"
+            onsubmit="return confirm('¿Eliminar esta asignación?');"
+          >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="7" class="text-muted">No hay asignaciones registradas.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+

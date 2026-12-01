@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Editar evento' if event else 'Nuevo evento' }} - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>{{ 'Editar evento' if event else 'Nuevo evento' }}</h1>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-grid">
+      <div class="form-group">
+        {{ form.title.label(class="form-label") }}
+        {{ form.title(class="form-input", required=true) }}
+        {% for error in form.title.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.type.label(class="form-label") }}
+        {{ form.type(class="form-input", required=true) }}
+        {% for error in form.type.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.start_date.label(class="form-label") }}
+        {{ form.start_date(class="form-input", type="date", required=true) }}
+        {% for error in form.start_date.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.end_date.label(class="form-label") }}
+        {{ form.end_date(class="form-input", type="date", required=true) }}
+        {% for error in form.end_date.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.location.label(class="form-label") }}
+        {{ form.location(class="form-input") }}
+        {% for error in form.location.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.responsible_member_id.label(class="form-label") }}
+        {{ form.responsible_member_id(class="form-input") }}
+        {% for error in form.responsible_member_id.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.status.label(class="form-label") }}
+        {{ form.status(class="form-input") }}
+        {% for error in form.status.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.attendance.label(class="form-label") }}
+        {{ form.attendance(class="form-input") }}
+        {% for error in form.attendance.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group form-group-full">
+        {{ form.description.label(class="form-label") }}
+        {{ form.description(class="form-input", rows="3") }}
+        {% for error in form.description.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="form-actions">
+      <a href="{{ url_for('events.list_events') }}" class="btn btn-secondary">Cancelar</a>
+      {{ form.submit(class="btn btn-primary") }}
+    </div>
+  </form>
+</div>
+{% endblock %}
+

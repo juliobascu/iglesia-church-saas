@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Miembros - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>Miembros</h1>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <a href="{{ url_for('members.create_member') }}" class="btn btn-primary">Nuevo miembro</a>
+</div>
+
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>RUT / ID</th>
+        <th>Teléfono</th>
+        <th>Email</th>
+        <th>Estado</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in members %}
+      <tr>
+        <td>{{ m.first_name }} {{ m.last_name }}</td>
+        <td>{{ m.rut or '' }}</td>
+        <td>{{ m.phone or '' }}</td>
+        <td>{{ m.email or '' }}</td>
+        <td>{{ m.status }}</td>
+        <td class="table-actions">
+          <a href="{{ url_for('members.edit_member', member_id=m.id) }}" class="btn btn-sm">Editar</a>
+          <form
+            method="post"
+            action="{{ url_for('members.delete_member', member_id=m.id) }}"
+            onsubmit="return confirm('¿Eliminar este miembro?');"
+          >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6" class="text-muted">No hay miembros registrados.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+

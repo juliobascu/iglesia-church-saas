@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Editar usuario' if user else 'Nuevo usuario' }} - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>{{ 'Editar usuario' if user else 'Nuevo usuario' }}</h1>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-grid">
+      <div class="form-group">
+        {{ form.name.label(class="form-label") }}
+        {{ form.name(class="form-input", required=true) }}
+        {% for error in form.name.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-input", required=true) }}
+        {% for error in form.email.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.role.label(class="form-label") }}
+        {{ form.role(class="form-input", required=true) }}
+        {% for error in form.role.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group form-group-full">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-input") }}
+        <small class="text-muted">Dejar en blanco para no cambiar la contraseña.</small>
+        {% for error in form.password.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="form-actions">
+      <a href="{{ url_for('users.list_users') }}" class="btn btn-secondary">Cancelar</a>
+      {{ form.submit(class="btn btn-primary") }}
+    </div>
+  </form>
+</div>
+{% endblock %}
+

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>{% block title %}Church SaaS{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <div class="layout">
+      {% if current_user.is_authenticated %}
+      <aside class="sidebar">
+        <div class="sidebar-header" style="border-color: {{ current_church.primary_color if current_church else '#4f46e5' }}">
+          <div class="sidebar-logo">
+            {% if current_church and current_church.logo_path %}
+            <img src="{{ url_for('static', filename=current_church.logo_path) }}" alt="Logo" />
+            {% else %}
+            <div class="placeholder-logo">⛪</div>
+            {% endif %}
+          </div>
+          <div class="sidebar-title">
+            <div class="church-name">
+              {{ current_church.name if current_church else 'Church SaaS' }}
+            </div>
+            <div class="church-code">
+              {{ current_church.code if current_church else '' }}
+            </div>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="{{ url_for('index') }}">Dashboard</a>
+          {% if current_user.is_authenticated and current_user.role.value == 'superadmin' %}
+          <a href="{{ url_for('tenants.list_tenants') }}">Iglesias</a>
+          {% endif %}
+          <a href="{{ url_for('members.list_members') }}">Miembros</a>
+          <a href="{{ url_for('finance.list_transactions') }}">Finanzas</a>
+          <a href="{{ url_for('events.list_events') }}">Eventos</a>
+          <a href="{{ url_for('ministries.list_ministries') }}">Ministerios</a>
+          <a href="{{ url_for('reports.overview') }}">Reportes</a>
+          <a href="{{ url_for('settings.church_settings') }}">Configuración</a>
+          <a href="{{ url_for('users.list_users') }}">Usuarios</a>
+          <a href="{{ url_for('auth.logout') }}">Salir</a>
+        </nav>
+      </aside>
+      {% endif %}
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            {% block header_title %}{% endblock %}
+          </div>
+          <div class="topbar-right">
+            {% if current_user.is_authenticated %}
+            <div class="user-info">
+              <div class="user-name">{{ current_user.name }}</div>
+              <div class="user-role">{{ current_user.role.value }}</div>
+            </div>
+            {% endif %}
+          </div>
+        </header>
+
+        <section class="content">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+          <div class="flash-container">
+            {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% endwith %}
+
+          {% block content %}{% endblock %}
+        </section>
+      </main>
+    </div>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
+

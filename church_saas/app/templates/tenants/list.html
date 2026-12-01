@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Iglesias - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>Iglesias (tenants)</h1>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <a href="{{ url_for('tenants.create_tenant') }}" class="btn btn-primary">Nueva iglesia</a>
+</div>
+
+<div class="card">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Código</th>
+        <th>Zona horaria</th>
+        <th>Color primario</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in churches %}
+      <tr>
+        <td>{{ c.name }}</td>
+        <td>{{ c.code }}</td>
+        <td>{{ c.timezone }}</td>
+        <td>{{ c.primary_color }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4" class="text-muted">No hay iglesias creadas aún.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>Dashboard</h1>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+  <div class="card">
+    <h3>Miembros activos</h3>
+    <p class="kpi-number">{{ current_church.users|length if current_church else "-" }}</p>
+    <p class="kpi-subtitle">Usuarios registrados (no miembros)</p>
+  </div>
+  <div class="card">
+    <h3>Ingresos este mes</h3>
+    <p class="kpi-number">—</p>
+    <p class="kpi-subtitle">Diezmos y ofrendas</p>
+  </div>
+  <div class="card">
+    <h3>Próximos eventos</h3>
+    <p class="kpi-number">—</p>
+    <p class="kpi-subtitle">Cultos y actividades planificadas</p>
+  </div>
+</div>
+{% endblock %}
+

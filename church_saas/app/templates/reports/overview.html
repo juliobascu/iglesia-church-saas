@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Reportes - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>Reportes</h1>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+  <div class="card">
+    <h3>Ingresos del mes {{ month }}/{{ year }}</h3>
+    <ul class="list">
+      {% for t, total in income %}
+      <li>
+        <span>{{ t.value }}</span>
+        <span>{{ '%.2f'|format(total) }}</span>
+      </li>
+      {% else %}
+      <li class="text-muted">Sin datos.</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Top donantes</h3>
+    <ul class="list">
+      {% for fname, lname, total in top_donors %}
+      <li>
+        <span>{{ fname }} {{ lname }}</span>
+        <span>{{ '%.2f'|format(total) }}</span>
+      </li>
+      {% else %}
+      <li class="text-muted">Sin datos.</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Asistencia por evento</h3>
+    <ul class="list">
+      {% for title, attendance, start_date in events_attendance %}
+      <li>
+        <span>{{ title }}</span>
+        <span>{{ attendance or '—' }}</span>
+      </li>
+      {% else %}
+      <li class="text-muted">Sin datos.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}
+

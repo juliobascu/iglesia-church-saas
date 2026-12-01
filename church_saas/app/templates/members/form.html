@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}{{ 'Editar miembro' if member else 'Nuevo miembro' }} - Church SaaS{% endblock %}
+
+{% block header_title %}
+<h1>{{ 'Editar miembro' if member else 'Nuevo miembro' }}</h1>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-grid">
+      <div class="form-group">
+        {{ form.rut.label(class="form-label") }}
+        {{ form.rut(class="form-input") }}
+        {% for error in form.rut.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.first_name.label(class="form-label") }}
+        {{ form.first_name(class="form-input", required=true) }}
+        {% for error in form.first_name.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.last_name.label(class="form-label") }}
+        {{ form.last_name(class="form-input", required=true) }}
+        {% for error in form.last_name.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.birth_date.label(class="form-label") }}
+        {{ form.birth_date(class="form-input", type="date") }}
+        {% for error in form.birth_date.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.gender.label(class="form-label") }}
+        {{ form.gender(class="form-input") }}
+        {% for error in form.gender.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.phone.label(class="form-label") }}
+        {{ form.phone(class="form-input") }}
+        {% for error in form.phone.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.email.label(class="form-label") }}
+        {{ form.email(class="form-input") }}
+        {% for error in form.email.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.address.label(class="form-label") }}
+        {{ form.address(class="form-input") }}
+        {% for error in form.address.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.join_date.label(class="form-label") }}
+        {{ form.join_date(class="form-input", type="date") }}
+        {% for error in form.join_date.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group">
+        {{ form.status.label(class="form-label") }}
+        {{ form.status(class="form-input") }}
+        {% for error in form.status.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="form-group form-group-full">
+        {{ form.notes.label(class="form-label") }}
+        {{ form.notes(class="form-input", rows="3") }}
+        {% for error in form.notes.errors %}
+        <div class="form-error">{{ error }}</div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="form-actions">
+      <a href="{{ url_for('members.list_members') }}" class="btn btn-secondary">Cancelar</a>
+      {{ form.submit(class="btn btn-primary") }}
+    </div>
+  </form>
+</div>
+{% endblock %}
+
